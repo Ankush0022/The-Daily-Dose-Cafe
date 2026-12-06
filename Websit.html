@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Daily Dose Cafe — Dwarka Mor, New Delhi</title>
+  <meta name="description" content="The Daily Dose Cafe at Amar Singh Gahlot Chowk, Sewak Park, Dwarka Mor, New Delhi. Cold coffee, shakes, pizzas, pasta, wraps, Maggi & cozy vibes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Exact Requested Palette */
+      --pink-vivid: #FA699E;
+      --pink-soft: #FF9FC7;
+      --pink-blush: #FFE7F0;
+      --mint-fresh: #4ADD82;
+
+      /* High-Contrast Accessible Text & Surfaces */
+      --ink-dark: #28111B;
+      --ink-muted: #694152;
+      --surface: #FFFFFF;
+      --mint-deep: #0E6232;
+      --mint-tint: rgba(74, 221, 130, 0.18);
+      --pink-tint: rgba(250, 105, 158, 0.14);
+      --shadow-pink: 0 20px 50px rgba(250, 105, 158, 0.18);
+      --shadow-card: 0 10px 30px rgba(40, 17, 27, 0.06);
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--pink-blush);
+      color: var(--ink-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "Playfair Display", Georgia, serif;
+      line-height: 1.18;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Ambient Aesthetic Blobs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+    }
+
+    .blob-a {
+      width: 440px;
+      height: 440px;
+      background: var(--pink-soft);
+      opacity: 0.55;
+      top: -130px;
+      right: -100px;
+    }
+
+    .blob-b {
+      width: 340px;
+      height: 340px;
+      background: var(--mint-fresh);
+      opacity: 0.22;
+      bottom: 8%;
+      left: -110px;
+    }
+
+    .blob-c {
+      width: 290px;
+      height: 290px;
+      background: var(--pink-vivid);
+      opacity: 0.16;
+      top: 45%;
+      right: 10%;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 231, 240, 0.86);
+      backdrop-filter: blur(16px);
+      border-bottom: 1.5px solid rgba(255, 159, 199, 0.65);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .logo-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--pink-vivid), var(--pink-soft));
+      border: 2px solid var(--surface);
+      box-shadow: 0 8px 20px rgba(250, 105, 158, 0.3);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.24rem;
+      display: block;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-weight: 600;
+      font-size: 0.93rem;
+    }
+
+    .nav-links a {
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--pink-vivid);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1.5px solid rgba(74, 221, 130, 0.6);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--mint-deep);
+      white-space: nowrap;
+    }
+
+    .live-pill.closed {
+      border-color: var(--pink-soft);
+      color: var(--ink-muted);
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--mint-fresh);
+      box-shadow: 0 0 0 4px rgba(74, 221, 130, 0.25);
+    }
+
+    .live-pill.closed .live-dot {
+      background: var(--pink-vivid);
+      box-shadow: 0 0 0 4px rgba(250, 105, 158, 0.22);
+    }
+
+    .bag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1.5px solid var(--pink-soft);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink-dark);
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .bag-btn:hover {
+      border-color: var(--pink-vivid);
+      transform: translateY(-1px);
+    }
+
+    .bag-badge {
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      background: var(--mint-fresh);
+      color: var(--ink-dark);
+      font-size: 0.78rem;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .hamburger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1.5px solid var(--pink-soft);
+      background: var(--surface);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      border: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-pink {
+      background: var(--pink-vivid);
+      color: var(--surface);
+      box-shadow: 0 12px 26px rgba(250, 105, 158, 0.34);
+    }
+
+    .btn-pink:hover {
+      background: #eb558c;
+    }
+
+    .btn-mint {
+      background: var(--mint-fresh);
+      color: var(--ink-dark);
+      box-shadow: 0 12px 26px rgba(74, 221, 130, 0.3);
+    }
+
+    .btn-mint:hover {
+      background: #36d071;
+    }
+
+    .btn-white {
+      background: var(--surface);
+      color: var(--ink-dark);
+      border: 1.5px solid var(--pink-soft);
+    }
+
+    .btn-white:hover {
+      border-color: var(--pink-vivid);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 54px 0 68px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1.5px solid var(--pink-soft);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--pink-vivid);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.45rem, 4.6vw, 3.85rem);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 em {
+      color: var(--pink-vivid);
+      font-style: italic;
+    }
+
+    .hero-copy {
+      font-size: 1.03rem;
+      color: var(--ink-muted);
+      max-width: 550px;
+      margin-bottom: 26px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1.5px solid rgba(250, 105, 158, 0.22);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .metric span {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .hero-showcase {
+      position: relative;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, var(--pink-soft), var(--pink-vivid));
+      padding: 12px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .hero-img-box {
+      position: relative;
+      aspect-ratio: 4 / 4.2;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #fff5f9, var(--pink-blush) 60%, var(--mint-tint));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-caption-pill {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      border: 1px solid var(--pink-soft);
+    }
+
+    .floating-rating {
+      position: absolute;
+      bottom: -18px;
+      left: -20px;
+      background: var(--surface);
+      border: 1.5px solid var(--pink-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 295px;
+    }
+
+    .mint-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--mint-fresh);
+      color: var(--ink-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    /* Crowd Favorites Strip */
+    .must-try-strip {
+      background: var(--surface);
+      border-top: 1.5px solid var(--pink-soft);
+      border-bottom: 1.5px solid var(--pink-soft);
+      padding: 20px 0;
+    }
+
+    .must-try-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .must-label {
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pink-vivid);
+    }
+
+    .must-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .must-pill {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--pink-blush);
+      border: 1px solid var(--pink-soft);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .must-pill.mint {
+      background: var(--mint-tint);
+      border-color: rgba(74, 221, 130, 0.65);
+      color: var(--mint-deep);
+    }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--pink-vivid);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+    }
+
+    .section-sub {
+      color: var(--ink-muted);
+      max-width: 470px;
+      font-size: 0.96rem;
+    }
+
+    /* Menu Controls & Cards */
+    .menu-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--pink-soft);
+      background: var(--surface);
+      color: var(--ink-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover,
+    .tab-btn.active {
+      background: var(--pink-vivid);
+      border-color: var(--pink-vivid);
+      color: var(--surface);
+    }
+
+    .menu-right-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .veg-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--pink-soft);
+      background: var(--surface);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .veg-toggle.active {
+      background: var(--mint-fresh);
+      border-color: var(--mint-fresh);
+      color: var(--ink-dark);
+    }
+
+    .veg-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      border: 1.5px solid var(--mint-deep);
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+    }
+
+    .veg-dot::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--mint-deep);
+    }
+
+    .nonveg-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      border: 1.5px solid #b4234e;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+    }
+
+    .nonveg-dot::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #b4234e;
+    }
+
+    .search-input {
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--pink-soft);
+      background: var(--surface);
+      min-width: 225px;
+      outline: none;
+      color: var(--ink-dark);
+    }
+
+    .search-input:focus {
+      border-color: var(--pink-vivid);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 20px;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      border: 1.5px solid rgba(255, 159, 199, 0.7);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .menu-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .diet-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .tag-chip {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .chip-mint {
+      background: var(--mint-fresh);
+      color: var(--ink-dark);
+    }
+
+    .chip-pink {
+      background: var(--pink-blush);
+      color: var(--pink-vivid);
+      border: 1px solid var(--pink-soft);
+    }
+
+    .menu-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .menu-title-row h3 {
+      font-size: 1.12rem;
+    }
+
+    .price-tag {
+      font-weight: 800;
+      font-size: 1.04rem;
+      color: var(--pink-vivid);
+      white-space: nowrap;
+    }
+
+    .menu-note {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    .add-bag-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--pink-soft);
+      background: var(--pink-blush);
+      color: var(--ink-dark);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .add-bag-btn:hover {
+      background: var(--mint-fresh);
+      border-color: var(--mint-fresh);
+    }
+
+    /* Amenities / Vibe */
+    .amenities-panel {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      border: 1.5px solid var(--pink-soft);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .amenity-item {
+      background: var(--pink-blush);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .amenity-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--mint-fresh);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .amenity-item h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .amenity-item p {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    /* Photo Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .gallery-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      min-height: 240px;
+      background: linear-gradient(155deg, var(--surface), var(--pink-soft));
+      border: 1.5px solid var(--pink-soft);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gallery-card.wide {
+      grid-column: span 2;
+      min-height: 270px;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 14px 16px;
+      background: linear-gradient(transparent, rgba(40, 17, 27, 0.78));
+      color: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .gallery-overlay strong {
+      display: block;
+      font-size: 0.94rem;
+    }
+
+    .gallery-overlay span {
+      font-size: 0.76rem;
+      color: var(--pink-blush);
+    }
+
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(145deg, var(--pink-blush), var(--pink-soft));
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .review-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border: 1.5px solid var(--pink-soft);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .stars {
+      color: var(--pink-vivid);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .review-text {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .review-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .source-chip {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--mint-tint);
+      color: var(--mint-deep);
+      font-size: 0.74rem;
+    }
+
+    /* Visit & Booking */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      border: 1.5px solid var(--pink-soft);
+      box-shadow: var(--shadow-card);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--pink-soft);
+      background: #fff9fb;
+      color: var(--ink-dark);
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--pink-vivid);
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--mint-tint);
+      color: var(--mint-deep);
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .info-list {
+      list-style: none;
+      margin: 16px 0 20px;
+    }
+
+    .info-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--pink-soft);
+      font-size: 0.91rem;
+    }
+
+    .info-list span {
+      text-align: right;
+      color: var(--ink-muted);
+    }
+
+    .map-frame {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      height: 230px;
+      border: 1.5px solid var(--pink-soft);
+      margin-bottom: 16px;
+      background: var(--pink-blush);
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--ink-dark);
+      color: var(--pink-blush);
+      padding: 48px 0 28px;
+      margin-top: 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 30px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 159, 199, 0.22);
+    }
+
+    .footer-links {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.91rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--mint-fresh);
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--pink-soft);
+    }
+
+    /* Drawer & Lightbox */
+    .backdrop,
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(40, 17, 27, 0.58);
+      backdrop-filter: blur(5px);
+      z-index: 200;
+      display: none;
+    }
+
+    .backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(420px, 100%);
+      height: 100%;
+      background: var(--surface);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -14px 0 42px rgba(40, 17, 27, 0.22);
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--pink-blush);
+    }
+
+    .icon-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--pink-blush);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--pink-blush);
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .drawer-foot {
+      border-top: 1.5px solid var(--pink-blush);
+      padding-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .lightbox {
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      max-width: 720px;
+      width: 100%;
+      padding: 20px;
+      border: 2px solid var(--pink-soft);
+    }
+
+    .lightbox-stage {
+      height: 390px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--pink-blush);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .lightbox-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink-dark);
+      color: var(--surface);
+      border: 2px solid var(--mint-fresh);
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .visit-grid,
+      .reviews-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .amenities-panel {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links,
+      .live-pill {
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        padding: 20px;
+        border-bottom: 2px solid var(--pink-soft);
+      }
+
+      .hamburger {
+        display: grid;
+        place-items: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .amenities-panel,
+      .gallery-grid,
+      .form-grid,
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-card.wide {
+        grid-column: span 1;
+      }
+
+      .floating-rating {
+        position: static;
+        margin-top: 14px;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="logo-wrap">
+          <!-- Optional: Place official PNG logo at images/logo.png to override the custom SVG emblem -->
+          <img src="images/logo.png" alt="The Daily Dose Cafe Logo" onerror="this.style.display='none'" />
+          <div class="logo-fallback" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <path d="M6 12h12v5a6 6 0 0 1-12 0v-5Z" fill="#FFFFFF"/>
+              <path d="M18 13h1.8a2.7 2.7 0 0 1 0 5.4H18" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/>
+              <path d="M10 6c0 1.4 1.3 2 1.3 3.4M14.2 5.2c0 1.4 1.3 2 1.3 3.4" stroke="#4ADD82" stroke-width="2.1" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <span class="brand-title">The Daily Dose Cafe</span>
+          <span class="brand-sub">Sewak Park · Dwarka Mor</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#menu">Menu</a>
+        <a href="#vibe">Amenities</a>
+        <a href="#gallery">Photos</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Visit &amp; Book</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="live-pill" id="liveStatusPill">
+          <span class="live-dot"></span>
+          <span id="liveStatusText">Checking hours...</span>
+        </span>
+        <button class="bag-btn" id="openBagBtn" aria-label="Open order bag">
+          Order Bag <span class="bag-badge" id="bagCount">0</span>
+        </button>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">✦ Serving Dwarka Mor Since 2017 · 2 Mins From Metro Gate 2</span>
+          <h1>Your Daily Dose of <em>Coffee, Comfort</em> &amp; Good Vibes</h1>
+          <p class="hero-copy">
+            Nestled at Amar Singh Gahlot Chowk in Sewak Park, <strong>The Daily Dose Cafe</strong> pairs pocket-friendly Italian favorites, chilled cold coffee, and crispy bites with a warm, sunlit ambiance for college hangouts, remote work, and catch-ups.
+          </p>
+          <div class="hero-cta">
+            <a href="#menu" class="btn btn-pink">Explore Full Menu</a>
+            <a href="#visit" class="btn btn-mint">Reserve a Table</a>
+            <a href="https://maps.app.goo.gl/xqusywDaYbdNJP647" target="_blank" rel="noopener noreferrer" class="btn btn-white">
+              Directions on Google Maps ↗
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>4.6 ★ Google</strong>
+              <span>233+ Local Reviews</span>
+            </div>
+            <div class="metric">
+              <strong>₹400 – ₹700</strong>
+              <span>Budget Friendly for Two</span>
+            </div>
+            <div class="metric">
+              <strong>Wi-Fi &amp; Music</strong>
+              <span>AC Seating · Dine-In &amp; Takeaway</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="hero-card">
+            <div class="hero-img-box">
+              <img
+                src="https://dineout-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_600,h_468/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/3/17/4cafee8f-fc3b-4ce9-ab88-e39b7d84295f_Manch25963AMBIENCE2ce25011d57784bcb9af7a9cd2328df28.JPG"
+                alt="The Daily Dose Cafe Sewak Park Dwarka Mor Ambience"
+                referrerpolicy="no-referrer"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="photo-fallback">
+                <strong class="serif" style="font-size:1.3rem;">The Daily Dose Cafe</strong>
+                <span style="font-size:0.86rem; color:var(--ink-muted); margin-top:6px;">Amar Singh Gahlot Chowk, Dwarka Mor</span>
+              </div>
+              <span class="hero-caption-pill">Dwarka Mor's Cozy Hangout</span>
+            </div>
+          </div>
+
+          <div class="floating-rating">
+            <div class="mint-icon-box">4.6★</div>
+            <div>
+              <strong style="display:block; font-size:0.9rem;">Loved for Cold Coffee &amp; Pastas</strong>
+              <span style="font-size:0.78rem; color:var(--ink-muted);">@the.dailydose.cafe · Sewak Park</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Crowd Favorites Strip -->
+    <div class="must-try-strip">
+      <div class="container must-try-inner">
+        <span class="must-label">Regulars' Must-Tries</span>
+        <div class="must-pills">
+          <span class="must-pill mint">☕ Classic Cold Coffee</span>
+          <span class="must-pill mint">🌿 Mint Mojito &amp; Mint Pasta</span>
+          <span class="must-pill">🧀 Cheesy White Sauce Pasta</span>
+          <span class="must-pill">🍕 Exotic Veg &amp; Peppy Paneer Pizza</span>
+          <span class="must-pill">🧄 Stuffed Garlic Bread</span>
+          <span class="must-pill">🍲 Hot 'n' Sour Soup</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Menu -->
+    <section id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Freshly Prepared</span>
+            <h2>Cafe Menu</h2>
+          </div>
+          <p class="section-sub">
+            Browse verified cafe dishes &amp; prices, filter by Vegetarian options, or add favorites to build your order bag.
+          </p>
+        </div>
+
+        <div class="menu-toolbar">
+          <div class="tabs" role="tablist" aria-label="Menu Categories">
+            <button class="tab-btn active" data-cat="all">All Items</button>
+            <button class="tab-btn" data-cat="beverages">Beverages &amp; Shakes</button>
+            <button class="tab-btn" data-cat="pizza">Pizza (9")</button>
+            <button class="tab-btn" data-cat="burgers">Burgers &amp; Sandwiches</button>
+            <button class="tab-btn" data-cat="maggi">Maggi</button>
+            <button class="tab-btn" data-cat="wraps">Wraps, Snacks &amp; Salads</button>
+          </div>
+
+          <div class="menu-right-tools">
+            <button class="veg-toggle" id="vegToggle" aria-pressed="false">
+              <span class="veg-dot"></span> Veg Only
+            </button>
+            <input type="search" id="menuSearch" class="search-input" placeholder="Search cold coffee, paneer, maggi..." aria-label="Search menu" />
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- Amenities & Vibe -->
+    <section id="vibe">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Why Visit Us</span>
+            <h2>Built for Relaxed Hangouts</h2>
+          </div>
+          <p class="section-sub">Whether you're stopping by after metro travel, studying with Wi-Fi, or catching up with friends.</p>
+        </div>
+
+        <div class="amenities-panel">
+          <div class="amenity-item">
+            <div class="amenity-icon">📶</div>
+            <h3>Free Wi-Fi &amp; AC</h3>
+            <p>Comfortable indoor air-conditioned seating suited for remote work, study sessions, and long chats.</p>
+          </div>
+          <div class="amenity-item">
+            <div class="amenity-icon">🎵</div>
+            <h3>Live Music &amp; Decor</h3>
+            <p>Calm, cheerful lighting and music vibes praised by visitors looking for a neighborhood standout.</p>
+          </div>
+          <div class="amenity-item">
+            <div class="amenity-icon">🥗</div>
+            <h3>Veg &amp; Vegan Friendly</h3>
+            <p>Wide range of vegetarian wraps, Maggi, pastas, grilled sandwiches, salads, and vegan-friendly options.</p>
+          </div>
+          <div class="amenity-item">
+            <div class="amenity-icon">🚇</div>
+            <h3>Metro Accessible</h3>
+            <p>Located at Amar Singh Gahlot Chowk right near Dwarka Mor Metro Station (Gate No. 2) with parking available.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Google &amp; Dining Photos</span>
+            <h2>Inside The Daily Dose Cafe</h2>
+          </div>
+          <a href="https://maps.app.goo.gl/xqusywDaYbdNJP647" target="_blank" rel="noopener noreferrer" class="btn btn-white">
+            View All Photos on Google Maps ↗
+          </a>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <div class="gallery-card wide" data-index="0">
+            <img
+              src="https://dineout-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_600,h_468/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/3/17/4cafee8f-fc3b-4ce9-ab88-e39b7d84295f_Manch25963AMBIENCE2ce25011d57784bcb9af7a9cd2328df28.JPG"
+              alt="The Daily Dose Cafe Ambience"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="photo-fallback"><strong>Cafe Interior &amp; Seating</strong></div>
+            <div class="gallery-overlay">
+              <div>
+                <strong>Cafe Ambience &amp; Seating</strong>
+                <span>Sewak Park · Dwarka Mor</span>
+              </div>
+              <span>Expand ⤢</span>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-index="1">
+            <img
+              src="https://b.zmtcdn.com/data/pictures/7/18958877/a3f3f38b29caf60db67cebd7685c5ddd_featured_v3.jpg"
+              alt="The Daily Dose Cafe Featured Dish & Vibe"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="photo-fallback"><strong>Featured Cafe Snapshot</strong></div>
+            <div class="gallery-overlay">
+              <div>
+                <strong>Featured Cafe Table</strong>
+                <span>Dine-In Experience</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-index="2">
+            <img
+              src="https://img.magicpin.com/lh3/cSrxzXzsX_hhu6P3wDHJgOHW0vpOkjhQqqz5kZmmMBcrqWz4T5TIKnjQWkYmQbkoyWjRmftWChisr_i3rFsrh6MUfOs6TNLGJp-wHKnliA"
+              alt="The Daily Dose Cafe Google Photo"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="photo-fallback"><strong>Google Maps Showcase</strong></div>
+            <div class="gallery-overlay">
+              <div>
+                <strong>Cafe Showcase</strong>
+                <span>Google Maps Gallery</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="gallery-card wide" data-index="3">
+            <img
+              src="https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2024/11/1/6f96f783-1302-485a-8e7d-cfb96e59f5fd_728a5970-e372-46a1-b489-fa47c1b7a132.JPG"
+              alt="The Daily Dose Cafe Freshly Prepared Food"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="photo-fallback"><strong>Freshly Prepared Platters</strong></div>
+            <div class="gallery-overlay">
+              <div>
+                <strong>Fresh Kitchen Favorites</strong>
+                <span>Pizzas, Pastas &amp; Sides</span>
+              </div>
+              <span>Expand ⤢</span>
+            </div>
+          </div>
+
+          <div class="gallery-card wide" data-index="4">
+            <img
+              src="https://lh3.googleusercontent.com/0RNefzGBaZhdZG6fy7HMGAECAKzPwaXDopALNCow87x8tjFVms4QTDXoxX03vgBl68snPo58z2sj2E7k6JMje3nIY_Y_uiVHnaSse6Hp=w360-rw"
+              alt="Guest Review Photo from The Daily Dose Cafe"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="photo-fallback"><strong>Customer Snapshot</strong></div>
+            <div class="gallery-overlay">
+              <div>
+                <strong>Guest Snapshot</strong>
+                <span>Real Customer Upload</span>
+              </div>
+              <span>Expand ⤢</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">4.6 ★ Google Rating</span>
+            <h2>What Guests Say</h2>
+          </div>
+          <a href="https://maps.app.goo.gl/xqusywDaYbdNJP647" target="_blank" rel="noopener noreferrer" class="btn btn-white">
+            Leave a Review on Google ↗
+          </a>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div>
+              <div class="stars" aria-label="5 stars">★★★★★</div>
+              <p class="review-text">
+                "As someone who is relatively new to Dwarka Mor and originally from South Delhi—an area known for premium cafés—I can confidently say that this café is a true standout for food and ambience."
+              </p>
+            </div>
+            <div class="review-meta">
+              <span>Bhanu Pratap Singh</span>
+              <span class="source-chip">Google Review</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="stars" aria-label="5 stars">★★★★★</div>
+              <p class="review-text">
+                "The Daily Dose Cafe in Dwarka Mor isn't just a cafe; it's a delightful experience that keeps customers coming back. Warm ambiance, great for catching up with friends or relaxing with a brew."
+              </p>
+            </div>
+            <div class="review-meta">
+              <span>Harshita Singh</span>
+              <span class="source-chip">Google Review</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="stars" aria-label="5 stars">★★★★★</div>
+              <p class="review-text">
+                "Their Hot 'n' Sour Soup was nothing short of perfection — spot-on balance of flavors and spices! And their cold coffee is awesome for a quick hangout around Dwarka Mor."
+              </p>
+            </div>
+            <div class="review-meta">
+              <span>Hemant &amp; Vanshika</span>
+              <span class="source-chip">Magicpin Reviews</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit & Table Reservation -->
+    <section id="visit">
+      <div class="container">
+        <div class="visit-grid">
+          <div class="panel">
+            <span class="section-tag">Dine-In Booking</span>
+            <h2>Reserve a Table</h2>
+            <p style="font-size:0.9rem; color:var(--ink-muted); margin-top:6px;">
+              Book ahead for group meetups or call directly at <a href="tel:+919013283706" style="color:var(--pink-vivid); font-weight:700;">+91 90132 83706</a>.
+            </p>
+
+            <form id="bookingForm" class="form-grid">
+              <div class="field">
+                <label for="resName">Your Name</label>
+                <input id="resName" type="text" required placeholder="Full name" />
+              </div>
+              <div class="field">
+                <label for="resPhone">Mobile Number</label>
+                <input id="resPhone" type="tel" required placeholder="+91 98XXXXXXXX" />
+              </div>
+              <div class="field">
+                <label for="resDate">Date</label>
+                <input id="resDate" type="date" required />
+              </div>
+              <div class="field">
+                <label for="resTime">Preferred Time</label>
+                <select id="resTime">
+                  <option>12:00 PM</option>
+                  <option>2:00 PM</option>
+                  <option>4:30 PM</option>
+                  <option>6:30 PM</option>
+                  <option>8:00 PM</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="resGuests">Party Size</label>
+                <select id="resGuests">
+                  <option>2 Guests</option>
+                  <option>4 Guests</option>
+                  <option>6 Guests</option>
+                  <option>8+ Group</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="resMood">Occasion / Preference</label>
+                <select id="resMood">
+                  <option>Casual Coffee &amp; Bites</option>
+                  <option>Study / Work Table (Wi-Fi)</option>
+                  <option>Birthday / Friends Hangout</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="resNotes">Special Requests</label>
+                <textarea id="resNotes" rows="2" placeholder="Optional notes for the team..."></textarea>
+              </div>
+              <div class="field full">
+                <button type="submit" class="btn btn-pink">Request Table Reservation</button>
+              </div>
+            </form>
+            <div class="feedback-box" id="bookingFeedback" role="status"></div>
+          </div>
+
+          <div class="panel">
+            <span class="section-tag">Find Us in Dwarka Mor</span>
+            <h2>Location &amp; Hours</h2>
+            <ul class="info-list">
+              <li>
+                <strong>Address</strong>
+                <span>Plot A1/1, G/F, Block A1, Amar Singh Gahlot Chowk, Sewak Park, Dwarka Mor, New Delhi 110059</span>
+              </li>
+              <li>
+                <strong>Mon – Sat</strong>
+                <span>10:30 AM – 10:00 PM</span>
+              </li>
+              <li>
+                <strong>Sunday</strong>
+                <span>11:30 AM – 10:00 PM</span>
+              </li>
+              <li>
+                <strong>Phone</strong>
+                <span><a href="tel:+919013283706" style="color:var(--pink-vivid); font-weight:700;">+91 90132 83706</a></span>
+              </li>
+              <li>
+                <strong>Instagram</strong>
+                <span><a href="https://www.instagram.com/the.dailydose.cafe/" target="_blank" rel="noopener noreferrer" style="color:var(--pink-vivid); font-weight:700;">@the.dailydose.cafe ↗</a></span>
+              </li>
+            </ul>
+
+            <div class="map-frame">
+              <iframe
+                title="The Daily Dose Cafe Location Map"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=The%20Daily%20Dose%20Cafe%2C%20Sewak%20Park%2C%20Dwarka%20Mor%2C%20New%20Delhi&ll=28.6170515,77.0331087&z=17&output=embed">
+              </iframe>
+            </div>
+
+            <div class="contact-actions">
+              <a href="https://www.google.com/maps/place/The+Daily+Dose+Cafe/@28.6170515,77.0331087,17z/" target="_blank" rel="noopener noreferrer" class="btn btn-mint">
+                Get Directions ↗
+              </a>
+              <a href="tel:+919013283706" class="btn btn-white">
+                Call Cafe
+              </a>
+              <a href="https://www.instagram.com/the.dailydose.cafe/" target="_blank" rel="noopener noreferrer" class="btn btn-white">
+                Instagram
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="serif" style="color:var(--surface); margin-bottom:10px;">The Daily Dose Cafe</h3>
+          <p style="font-size:0.9rem; color:var(--pink-soft); max-width:340px;">
+            Plot A1/1, Amar Singh Gahlot Chowk, Sewak Park, Near Dwarka Mor Metro Station, New Delhi – 110059. Payments accepted: UPI &amp; Cash.
+          </p>
+        </div>
+        <div>
+          <h4 style="margin-bottom:10px;">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#menu">Cafe Menu</a></li>
+            <li><a href="#vibe">Amenities</a></li>
+            <li><a href="#gallery">Photo Gallery</a></li>
+            <li><a href="#reviews">Customer Reviews</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-bottom:10px;">Connect</h4>
+          <ul class="footer-links">
+            <li><a href="tel:+919013283706">+91 90132 83706</a></li>
+            <li><a href="https://www.instagram.com/the.dailydose.cafe/" target="_blank" rel="noopener noreferrer">@the.dailydose.cafe</a></li>
+            <li><a href="https://maps.app.goo.gl/xqusywDaYbdNJP647" target="_blank" rel="noopener noreferrer">Google Maps Pin</a></li>
+            <li><a href="#visit">Book a Table</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="yearNow"></span> The Daily Dose Cafe · Sewak Park, Dwarka Mor</span>
+        <span>Crafted in #FA699E · #FF9FC7 · #FFE7F0 · #4ADD82</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Order Bag Drawer -->
+  <div class="backdrop" id="bagBackdrop" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-label="Order bag">
+      <div class="drawer-head">
+        <h3 class="serif">Your Cafe Order</h3>
+        <button class="icon-close" id="closeBagBtn" aria-label="Close bag">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="drawer-foot">
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.06rem;">
+          <span>Total</span>
+          <span id="bagTotal">₹0</span>
+        </div>
+        <button class="btn btn-mint" id="copyOrderBtn">Copy Order Summary</button>
+        <a href="tel:+919013283706" class="btn btn-pink">Call +91 90132 83706 to Order</a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Photo lightbox">
+    <div class="lightbox-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 id="lbTitle" class="serif">Photo</h3>
+        <button class="icon-close" id="closeLbBtn" aria-label="Close lightbox">✕</button>
+      </div>
+      <div class="lightbox-stage" id="lbStage"></div>
+      <div class="lightbox-nav">
+        <button class="btn btn-white" id="prevPhotoBtn">← Prev</button>
+        <span id="lbCaption" style="font-size:0.88rem; color:var(--ink-muted); text-align:center;"></span>
+        <button class="btn btn-white" id="nextPhotoBtn">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Verified items & prices for The Daily Dose Cafe (Sewak Park / Dwarka Mor)
+    const menuData = [
+      // Beverages & Shakes
+      { id: 1, name: "Classic Cold Coffee", cat: "beverages", price: 155, veg: true, tag: "Bestseller", mint: true, desc: "House-favorite chilled blended cold coffee — top rated by regulars." },
+      { id: 2, name: "Mint Mojito", cat: "beverages", price: 155, veg: true, tag: "Refreshing", mint: true, desc: "Cool mint leaves, zesty lime, and sparkling fizz." },
+      { id: 3, name: "KitKat Shake", cat: "beverages", price: 170, veg: true, tag: "Thick Shake", mint: false, desc: "Rich chocolate shake blended with crunchy KitKat." },
+      { id: 4, name: "Chocolate Shake", cat: "beverages", price: 155, veg: true, tag: "Classic", mint: false, desc: "Creamy cocoa milkshake served chilled." },
+      { id: 5, name: "Vanilla Shake", cat: "beverages", price: 155, veg: true, tag: "Classic", mint: false, desc: "Smooth, timeless vanilla ice cream shake." },
+
+      // Pizzas (Medium 9")
+      { id: 6, name: 'Peppy Paneer Pizza [9"]', cat: "pizza", price: 310, veg: true, tag: "Popular", mint: true, desc: "Medium 9-inch crust topped with spiced paneer, capsicum & red paprika." },
+      { id: 7, name: 'Tandoori Touch Pizza [9"]', cat: "pizza", price: 310, veg: true, tag: "Desi Twist", mint: false, desc: "Smoky tandoori sauce base with melted mozzarella & veggies." },
+      { id: 8, name: 'Paneer Makhani Pizza [9"]', cat: "pizza", price: 370, veg: true, tag: "Rich & Creamy", mint: false, desc: "Velvety makhani gravy paired with soft paneer cubes." },
+      { id: 9, name: 'Chicken Tikka Pizza [9"]', cat: "pizza", price: 430, veg: false, tag: "Non-Veg Hit", mint: false, desc: "Char-grilled chicken tikka chunks with onion and cheese." },
+      { id: 10, name: 'Chicken Dominator Pizza [9"]', cat: "pizza", price: 430, veg: false, tag: "Loaded", mint: false, desc: "Double chicken toppings over golden baked crust." },
+
+      // Burgers & Sandwiches
+      { id: 11, name: "Aloo Tikki Burger", cat: "burgers", price: 90, veg: true, tag: "Pocket Friendly", mint: true, desc: "Crispy spiced potato patty with fresh veggies & house dressing." },
+      { id: 12, name: "Spicy Paneer Burger", cat: "burgers", price: 130, veg: true, tag: "Regular Pick", mint: false, desc: "Crispy herb paneer patty layered with spicy sauces." },
+      { id: 13, name: "Crispy Chicken Burger", cat: "burgers", price: 150, veg: false, tag: "Crispy", mint: false, desc: "Golden fried chicken fillet in toasted burger buns." },
+      { id: 14, name: "Vegetable Grilled Sandwich", cat: "burgers", price: 119, veg: true, tag: "Quick Bite", mint: true, desc: "Toasted sandwich filled with fresh onion, capsicum, and tomato." },
+      { id: 15, name: "Tandoori Grilled Sandwich", cat: "burgers", price: 170, veg: true, tag: "Grilled", mint: false, desc: "Smoky tandoori-spiced filling grilled crisp." },
+      { id: 16, name: "Mushroom Grilled Sandwich", cat: "burgers", price: 170, veg: true, tag: "Savory", mint: false, desc: "Seasoned sauteed mushrooms & cheese grilled to perfection." },
+
+      // Maggi
+      { id: 17, name: "Vegetable Maggi", cat: "maggi", price: 110, veg: true, tag: "Comfort Bowl", mint: true, desc: "Hot masala Maggi tossed with crunchy garden veggies." },
+      { id: 18, name: "Butter Masala Maggi", cat: "maggi", price: 110, veg: true, tag: "Cafe Classic", mint: false, desc: "Rich buttery twist on classic spiced Maggi." },
+      { id: 19, name: "Cheese Maggi", cat: "maggi", price: 110, veg: true, tag: "Cheesy", mint: false, desc: "Extra-creamy melted cheese folded into piping hot Maggi." },
+      { id: 20, name: "Vegetable Cheese Maggi", cat: "maggi", price: 120, veg: true, tag: "Fan Favorite", mint: true, desc: "Loaded with fresh vegetables and melted cheese." },
+      { id: 21, name: "Farm House Maggi", cat: "maggi", price: 130, veg: true, tag: "Loaded", mint: false, desc: "Hearty farmhouse-style toppings in classic masala noodles." },
+
+      // Wraps, Snacks & Salads
+      { id: 22, name: "Veg Wrap", cat: "wraps", price: 130, veg: true, tag: "Light Bite", mint: true, desc: "Crispy veggies & creamy sauces rolled in a warm tortilla." },
+      { id: 23, name: "Paneer Wrap", cat: "wraps", price: 150, veg: true, tag: "Protein Pick", mint: false, desc: "Spiced paneer strips wrapped with crisp salad greens." },
+      { id: 24, name: "Cheese N Corn Wrap", cat: "wraps", price: 170, veg: true, tag: "Cheesy", mint: false, desc: "Sweet corn kernels and melted cheese in a toasted wrap." },
+      { id: 25, name: "Chicken Tikka Wrap", cat: "wraps", price: 195, veg: false, tag: "Zesty", mint: false, desc: "Tandoori chicken tikka with mint mayo wrapped tight." },
+      { id: 26, name: "Chicken Seekh Kabab Roll", cat: "wraps", price: 219, veg: false, tag: "House Special", mint: false, desc: "Juicy spiced chicken seekh kebab rolled with onions & chutney." },
+      { id: 27, name: "Peri Peri Fries With Dip", cat: "wraps", price: 170, veg: true, tag: "Shareable", mint: true, desc: "Crispy golden fries dusted with zesty peri-peri spice." },
+      { id: 28, name: "Veg Nachos", cat: "wraps", price: 169, veg: true, tag: "Crunchy", mint: false, desc: "Tortilla chips topped with cheese sauce & tangy salsa." },
+      { id: 29, name: "Cheesy Corn Nuggets [10 Pcs]", cat: "wraps", price: 200, veg: true, tag: "Crispy", mint: false, desc: "Ten golden bite-sized nuggets bursting with cheese & corn." },
+      { id: 30, name: "Chicken Fingers", cat: "wraps", price: 220, veg: false, tag: "Starter", mint: false, desc: "Tender seasoned chicken strips fried crisp." },
+      { id: 31, name: "Saute Veg Salad", cat: "wraps", price: 250, veg: true, tag: "Fresh Bowl", mint: true, desc: "Warm tossed seasoned vegetables for a lighter meal." },
+      { id: 32, name: "Saute Chicken Salad", cat: "wraps", price: 290, veg: false, tag: "High Protein", mint: false, desc: "Grilled sauteed chicken tossed with fresh crisp veggies." }
+    ];
+
+    const galleryPhotos = [
+      {
+        src: "https://dineout-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_600,h_468/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/3/17/4cafee8f-fc3b-4ce9-ab88-e39b7d84295f_Manch25963AMBIENCE2ce25011d57784bcb9af7a9cd2328df28.JPG",
+        title: "Cafe Ambience & Seating",
+        caption: "Warm indoor dining space at Amar Singh Gahlot Chowk, Sewak Park"
+      },
+      {
+        src: "https://b.zmtcdn.com/data/pictures/7/18958877/a3f3f38b29caf60db67cebd7685c5ddd_featured_v3.jpg",
+        title: "Featured Cafe Table",
+        caption: "Signature casual dining showcase — The Daily Dose Cafe, Dwarka Mor"
+      },
+      {
+        src: "https://img.magicpin.com/lh3/cSrxzXzsX_hhu6P3wDHJgOHW0vpOkjhQqqz5kZmmMBcrqWz4T5TIKnjQWkYmQbkoyWjRmftWChisr_i3rFsrh6MUfOs6TNLGJp-wHKnliA",
+        title: "Google Maps Showcase",
+        caption: "Highlighted photo from The Daily Dose Cafe listing"
+      },
+      {
+        src: "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2024/11/1/6f96f783-1302-485a-8e7d-cfb96e59f5fd_728a5970-e372-46a1-b489-fa47c1b7a132.JPG",
+        title: "Fresh Kitchen Favorites",
+        caption: "Freshly prepared Italian & fast food specialties"
+      },
+      {
+        src: "https://lh3.googleusercontent.com/0RNefzGBaZhdZG6fy7HMGAECAKzPwaXDopALNCow87x8tjFVms4QTDXoxX03vgBl68snPo58z2sj2E7k6JMje3nIY_Y_uiVHnaSse6Hp=w360-rw",
+        title: "Guest Snapshot",
+        caption: "Real customer photo uploaded from Dwarka Mor outlet"
+      }
+    ];
+
+    const bag = new Map();
+    let currentCat = "all";
+    let vegOnly = false;
+    let searchTerm = "";
+    let currentPhotoIdx = 0;
+
+    const menuGrid = document.getElementById("menuGrid");
+    const menuSearch = document.getElementById("menuSearch");
+    const vegToggle = document.getElementById("vegToggle");
+    const bagCount = document.getElementById("bagCount");
+    const bagTotal = document.getElementById("bagTotal");
+    const cartItems = document.getElementById("cartItems");
+    const bagBackdrop = document.getElementById("bagBackdrop");
+    const lightbox = document.getElementById("lightbox");
+    const lbStage = document.getElementById("lbStage");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbCaption = document.getElementById("lbCaption");
+    const toastEl = document.getElementById("toast");
+
+    document.getElementById("yearNow").textContent = new Date().getFullYear();
+
+    // Dynamic IST Live Open/Closed Badge
+    function updateLiveHours() {
+      const pill = document.getElementById("liveStatusPill");
+      const text = document.getElementById("liveStatusText");
+      try {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Kolkata",
+          weekday: "short",
+          hour: "numeric",
+          minute: "numeric",
+          hour12: false
+        }).formatToParts(now);
+
+        const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+        const day = map.weekday;
+        const mins = (Number(map.hour) % 24) * 60 + Number(map.minute);
+        const openMins = day === "Sun" ? 11 * 60 + 30 : 10 * 60 + 30;
+        const closeMins = 22 * 60;
+
+        if (mins >= openMins && mins < closeMins) {
+          pill.classList.remove("closed");
+          text.textContent = "Open Now · Till 10 PM";
+        } else {
+          pill.classList.add("closed");
+          text.textContent = day === "Sun" && mins < openMins ? "Opens 11:30 AM" : "Opens 10:30 AM";
+        }
+      } catch {
+        text.textContent = "10:30 AM – 10 PM";
+      }
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast.t);
+      showToast.t = setTimeout(() => toastEl.classList.remove("show"), 2500);
+    }
+
+    function renderMenu() {
+      menuGrid.replaceChildren();
+      const filtered = menuData.filter((item) => {
+        const matchCat = currentCat === "all" || item.cat === currentCat;
+        const matchVeg = !vegOnly || item.veg;
+        const matchSearch =
+          item.name.toLowerCase().includes(searchTerm) ||
+          item.desc.toLowerCase().includes(searchTerm);
+        return matchCat && matchVeg && matchSearch;
+      });
+
+      if (!filtered.length) {
+        const p = document.createElement("p");
+        p.textContent = "No dishes matched your filter. Try clearing the search or category.";
+        p.style.color = "var(--ink-muted)";
+        menuGrid.appendChild(p);
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "menu-card";
+
+        const headWrap = document.createElement("div");
+
+        const top = document.createElement("div");
+        top.className = "menu-card-top";
+
+        const dietWrap = document.createElement("span");
+        dietWrap.className = "diet-wrap";
+        const dot = document.createElement("span");
+        dot.className = item.veg ? "veg-dot" : "nonveg-dot";
+        const dietLabel = document.createElement("span");
+        dietLabel.textContent = item.veg ? "VEG" : "NON-VEG";
+        dietWrap.append(dot, dietLabel);
+
+        const chip = document.createElement("span");
+        chip.className = `tag-chip ${item.mint ? "chip-mint" : "chip-pink"}`;
+        chip.textContent = item.tag;
+
+        top.append(dietWrap, chip);
+
+        const titleRow = document.createElement("div");
+        titleRow.className = "menu-title-row";
+        const h3 = document.createElement("h3");
+        h3.textContent = item.name;
+        const price = document.createElement("span");
+        price.className = "price-tag";
+        price.textContent = `₹${item.price}`;
+        titleRow.append(h3, price);
+
+        const note = document.createElement("p");
+        note.className = "menu-note";
+        note.textContent = item.desc;
+
+        headWrap.append(top, titleRow, note);
+
+        const addBtn = document.createElement("button");
+        addBtn.className = "add-bag-btn";
+        addBtn.textContent = "+ Add to Bag";
+        addBtn.addEventListener("click", () => {
+          bag.set(item.id, (bag.get(item.id) || 0) + 1);
+          renderBag();
+          showToast(`Added ${item.name}`);
+        });
+
+        card.append(headWrap, addBtn);
+        menuGrid.appendChild(card);
+      });
+    }
+
+    function renderBag() {
+      cartItems.replaceChildren();
+      let totalCount = 0;
+      let totalSum = 0;
+
+      if (bag.size === 0) {
+        const empty = document.createElement("p");
+        empty.textContent = "Your order bag is empty. Add Cold Coffee, Pizza, or Maggi from the menu!";
+        empty.style.color = "var(--ink-muted)";
+        cartItems.appendChild(empty);
+      } else {
+        bag.forEach((qty, id) => {
+          const item = menuData.find((m) => m.id === id);
+          if (!item) return;
+          totalCount += qty;
+          totalSum += item.price * qty;
+
+          const row = document.createElement("div");
+          row.className = "cart-row";
+
+          const left = document.createElement("div");
+          const title = document.createElement("strong");
+          title.textContent = item.name;
+          title.style.display = "block";
+          const unit = document.createElement("span");
+          unit.textContent = `₹${item.price} × ${qty} = ₹${item.price * qty}`;
+          unit.style.fontSize = "0.82rem";
+          unit.style.color = "var(--ink-muted)";
+          left.append(title, unit);
+
+          const qtyBox = document.createElement("div");
+          qtyBox.className = "qty-box";
+
+          const minus = document.createElement("button");
+          minus.className = "qty-btn";
+          minus.textContent = "−";
+          minus.addEventListener("click", () => {
+            if (qty <= 1) bag.delete(id);
+            else bag.set(id, qty - 1);
+            renderBag();
+          });
+
+          const countEl = document.createElement("strong");
+          countEl.textContent = qty;
+
+          const plus = document.createElement("button");
+          plus.className = "qty-btn";
+          plus.textContent = "+";
+          plus.addEventListener("click", () => {
+            bag.set(id, qty + 1);
+            renderBag();
+          });
+
+          qtyBox.append(minus, countEl, plus);
+          row.append(left, qtyBox);
+          cartItems.appendChild(row);
+        });
+      }
+
+      bagCount.textContent = totalCount;
+      bagTotal.textContent = `₹${totalSum}`;
+    }
+
+    // Filters
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        renderMenu();
+      });
+    });
+
+    vegToggle.addEventListener("click", () => {
+      vegOnly = !vegOnly;
+      vegToggle.classList.toggle("active", vegOnly);
+      vegToggle.setAttribute("aria-pressed", String(vegOnly));
+      renderMenu();
+    });
+
+    menuSearch.addEventListener("input", (e) => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderMenu();
+    });
+
+    // Order Bag Drawer
+    document.getElementById("openBagBtn").addEventListener("click", () => {
+      bagBackdrop.classList.add("open");
+      bagBackdrop.setAttribute("aria-hidden", "false");
+    });
+
+    document.getElementById("closeBagBtn").addEventListener("click", () => {
+      bagBackdrop.classList.remove("open");
+      bagBackdrop.setAttribute("aria-hidden", "true");
+    });
+
+    bagBackdrop.addEventListener("click", (e) => {
+      if (e.target === bagBackdrop) {
+        bagBackdrop.classList.remove("open");
+        bagBackdrop.setAttribute("aria-hidden", "true");
+      }
+    });
+
+    document.getElementById("copyOrderBtn").addEventListener("click", async () => {
+      if (bag.size === 0) {
+        showToast("Add items to your bag first!");
+        return;
+      }
+      const lines = ["Order for The Daily Dose Cafe (Dwarka Mor):"];
+      let sum = 0;
+      bag.forEach((qty, id) => {
+        const item = menuData.find((m) => m.id === id);
+        if (item) {
+          lines.push(`• ${item.name} × ${qty} (₹${item.price * qty})`);
+          sum += item.price * qty;
+        }
+      });
+      lines.push(`Estimated Total: ₹${sum}`);
+      try {
+        await navigator.clipboard.writeText(lines.join("\n"));
+        showToast("Order summary copied! Call +91 90132 83706 to confirm.");
+      } catch {
+        showToast("Ready! Call +91 90132 83706 with your items.");
+      }
+    });
+
+    // Gallery Lightbox
+    function showPhoto(index) {
+      currentPhotoIdx = (index + galleryPhotos.length) % galleryPhotos.length;
+      const photo = galleryPhotos[currentPhotoIdx];
+      lbTitle.textContent = photo.title;
+      lbCaption.textContent = photo.caption;
+      lbStage.replaceChildren();
+
+      const img = document.createElement("img");
+      img.src = photo.src;
+      img.alt = photo.title;
+      img.referrerPolicy = "no-referrer";
+      img.onerror = () => {
+        lbStage.replaceChildren();
+        const msg = document.createElement("p");
+        msg.textContent = "Preview unavailable here — click 'View All Photos on Google Maps' to view directly.";
+        msg.style.padding = "24px";
+        msg.style.textAlign = "center";
+        msg.style.color = "var(--ink-muted)";
+        lbStage.appendChild(msg);
+      };
+      lbStage.appendChild(img);
+      lightbox.classList.add("open");
+    }
+
+    document.querySelectorAll(".gallery-card").forEach((card) => {
+      card.addEventListener("click", () => showPhoto(Number(card.dataset.index || 0)));
+    });
+
+    document.getElementById("prevPhotoBtn").addEventListener("click", () => showPhoto(currentPhotoIdx - 1));
+    document.getElementById("nextPhotoBtn").addEventListener("click", () => showPhoto(currentPhotoIdx + 1));
+    document.getElementById("closeLbBtn").addEventListener("click", () => lightbox.classList.remove("open"));
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+
+    // Mobile Nav
+    const navLinks = document.getElementById("navLinks");
+    document.getElementById("hamburgerBtn").addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+    navLinks.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+
+    // Escape closes modals
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        lightbox.classList.remove("open");
+        bagBackdrop.classList.remove("open");
+      }
+    });
+
+    // Booking Form
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("resName").value.trim();
+      const date = document.getElementById("resDate").value;
+      const time = document.getElementById("resTime").value;
+      const guests = document.getElementById("resGuests").value;
+      const box = document.getElementById("bookingFeedback");
+      box.textContent = `Request noted for ${name} (${guests}) on ${date} at ${time}. Please call +91 90132 83706 for instant table confirmation.`;
+      box.style.display = "block";
+      e.target.reset();
+    });
+
+    // Initialize
+    updateLiveHours();
+    renderMenu();
+    renderBag();
+  </script>
+</body>
+</html>
